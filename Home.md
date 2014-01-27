@@ -1,3 +1,2 @@
-## Projects
-* [[ZBC_GUI]]
-* [[ZBC_SALV_ENHANCEMENT]]
+* Project [[ZBC_GUI]]
+* Project [[ZBC_SALV_ENHANCEMENT]]
