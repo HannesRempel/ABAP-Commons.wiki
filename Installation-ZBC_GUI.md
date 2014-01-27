@@ -1,0 +1,1 @@
+Install [NUGG_ZBC_GUI.nugg](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_GUI/NUGG_ZBC_GUI.nugg) with SAPlink.
