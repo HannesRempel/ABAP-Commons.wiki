@@ -1,3 +1,38 @@
+## Overview
+
+### Description
+This project enhances the SALV classes with useful functions.
+Some features are:
+* Editable ALV
+* New events GRID_CREATED, BEFORE_DATA_CHANGE, AFTER_DATA_CHANGE
+* ...
+
+### Example
+This easy example needs only 17 lines to display an editable ALV. :-)
+
+```abap
+REPORT.
+DATA gt_data TYPE STANDARD TABLE OF t005.
+DATA go_table TYPE REF TO cl_salv_table.
+DATA go_columns TYPE REF TO cl_salv_columns_table.
+TRY.
+    SELECT * FROM t005 INTO TABLE gt_data.
+    CALL METHOD cl_salv_table=>factory
+      IMPORTING
+        r_salv_table = go_table
+      CHANGING
+        t_table      = gt_data.
+    go_columns = go_table->get_columns( ).
+    go_columns->set_optimize( ).
+    go_columns->set_editable( ).  " this line makes the difference
+    go_table->display( ).
+  CATCH cx_static_check cx_dynamic_check.
+ENDTRY.
+```
+
+* You can explorer the more complex example report [ZBC_SALV_ENHANCEMENT_DEMO](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_SALV_ENHANCEMENT/PROG_ZBC_SALV_ENHANCEMENT_DEMO.slnk) after installation.
+* You can copy report [ZBC_SALV_ENHANCEMENT_TEMPLATE](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_SALV_ENHANCEMENT/PROG_ZBC_SALV_ENHANCEMENT_TEMPLATE.slnk) to create new reports.
+
 ## Preparation
 
 ### Dependencies
