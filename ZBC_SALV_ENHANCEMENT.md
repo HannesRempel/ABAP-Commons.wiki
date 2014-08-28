@@ -64,6 +64,8 @@ ENDTRY.
 * Install [NUGG_ZBC_SALV_ENHANCEMENT.nugg](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_SALV_ENHANCEMENT/NUGG_ZBC_SALV_ENHANCEMENT.nugg) with SAPlink
 
 ### Class Enhancements (SE24)
+1. Enhance class [CL_SALV_COLUMN](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_SALV_ENHANCEMENT/ENHO_ZBC_SALV_COLUMN.txt)
+1. Enhance class [CL_SALV_COLUMNS](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_SALV_ENHANCEMENT/ENHO_ZBC_SALV_COLUMNS.txt)
 1. Enhance class [CL_SALV_COLUMN_LIST](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_SALV_ENHANCEMENT/ENHO_ZBC_SALV_COLUMN_LIST.txt)
 1. Enhance class [CL_SALV_COLUMNS_LIST](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_SALV_ENHANCEMENT/ENHO_ZBC_SALV_COLUMNS_LIST.txt)
 1. Enhance class [CL_SALV_DATA_DESCR](https://github.com/HannesRempel/ABAP-Commons/blob/master/ZBC_SALV_ENHANCEMENT/ENHO_ZBC_SALV_DATA_DESCR.txt)
