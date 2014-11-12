@@ -1,2 +1,2 @@
-* Project [[ZBC_GUI]]
-* Project [[ZBC_SALV_ENHANCEMENT]]
+* Project [[OO-Dynpro]]
+* Project [[SALV Enhancment]]
