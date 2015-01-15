@@ -11,23 +11,19 @@ Some features are:
 This easy example needs only 17 lines to display an editable ALV. :-)
 
 ```abap
-REPORT.
 DATA gt_data TYPE STANDARD TABLE OF t005.
 DATA go_table TYPE REF TO cl_salv_table.
 DATA go_columns TYPE REF TO cl_salv_columns_table.
-TRY.
-    SELECT * FROM t005 INTO TABLE gt_data.
-    CALL METHOD cl_salv_table=>factory
-      IMPORTING
-        r_salv_table = go_table
-      CHANGING
-        t_table      = gt_data.
-    go_columns = go_table->get_columns( ).
-    go_columns->set_optimize( ).
-    go_columns->set_editable( ).  " this line makes the difference
-    go_table->display( ).
-  CATCH cx_static_check cx_dynamic_check.
-ENDTRY.
+SELECT * FROM t005 INTO TABLE gt_data.
+CALL METHOD cl_salv_table=>factory2
+  IMPORTING
+    r_salv_table = go_table
+  CHANGING
+    t_table      = gt_data.
+go_columns = go_table->get_columns( ).
+go_columns->set_optimize( ).
+go_columns->set_editable( ).  " this line makes the difference
+go_table->display( ).
 ```
 
 * You can explorer the more complex example report [YBC_SALV_ENHANCEMENT_DEMO](https://github.com/HannesRempel/ABAP-Commons/blob/master/YBC_SALV_ENHANCEMENT/PROG_YBC_SALV_ENHANCEMENT_DEMO.slnk) after installation.
