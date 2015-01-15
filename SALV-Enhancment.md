@@ -3,12 +3,12 @@
 ### Description
 This project enhances the SALV classes with useful functions.
 Some features are:
-* Editable ALV
+* Editable ALV Grid table
 * New events GRID_CREATED, BEFORE_DATA_CHANGE, AFTER_DATA_CHANGE
 * ...
 
 ### Example
-This easy example needs only 17 lines to display an editable ALV. :-)
+This easy example needs only some lines to display an editable ALV grid table. :-)
 
 ```abap
 DATA gt_data TYPE STANDARD TABLE OF t005.
