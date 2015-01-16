@@ -32,8 +32,11 @@ go_table->display( ).
 ## Preparation
 
 ### Dependencies
-* There are no dependencies, but it is recommended to install [[OO-Dynpro]].
+* Project [[OO-Dynpro]] is required
 
+### Experience
+Errors during installation can break the system. Install this project only if you are an experienced developer!
+ 
 ### Create Package (SE21)
 * Name: YBC_SALV_ENHANCEMENT
 * Short description: SALV Enhancement
@@ -58,6 +61,7 @@ go_table->display( ).
 
 ### Objects
 * Install [NUGG_YBC_SALV_ENHANCEMENT.nugg](https://github.com/HannesRempel/ABAP-Commons/blob/master/YBC_SALV_ENHANCEMENT/NUGG_YBC_SALV_ENHANCEMENT.nugg) with SAPlink
+* Update Interface [YIF_SALV_EVENTS_TABLE](https://github.com/HannesRempel/ABAP-Commons/blob/master/YBC_SALV_ENHANCEMENT/INTF_YIF_SALV_EVENTS_TABLE.abap) (needed because of an error of SAPlink)
 
 ### Class Enhancements (SE24)
 1. Enhance class [CL_SALV_COLUMN](https://github.com/HannesRempel/ABAP-Commons/blob/master/YBC_SALV_ENHANCEMENT/ENHO_YECL_SALV_COLUMN.txt)
@@ -80,6 +84,9 @@ go_table->display( ).
 * Activate business function YBC_SALV_ENHANCEMENT
 
 ## FAQ
-### Transportation
+### Why do I have to enhance classes manually?
+* SAPlink doesn't currently support class enhancements.
+
+### What should I consider when transportation?
 * Add all objects and enhancements into one single workbench request. You can use this workbench request for transportion into all your systems.
 * Use a second workbench request to transport the current state of the Switch Framework. This workbench request is valid only for the current system landscape.
