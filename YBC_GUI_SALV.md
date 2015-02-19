@@ -32,13 +32,15 @@
 
 ### Switch Framework (optional)
 #### Switch
+* Name: YBC_SALV_ENHANCEMENT
 * Short text: SALV Enhancement
 * Add package: YBC_GUI_SALV
 
 #### Business function
+* Name: YBC_SALV_ENHANCEMENT
 * Short text: SALV Enhancement
 * Long text: Enhancement for CL_SALV_TABLE: editable columns, events for changed data, ...
 * Type: G
 * Software component: Home
 * Reversible: true
-* Add switch: YBC_GUI_SALV
+* Add switch: YBC_SALV_ENHANCEMENT
