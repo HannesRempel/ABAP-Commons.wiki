@@ -26,6 +26,8 @@
 1. Enhance class [CL_SALV_CONTROLLER_EVENTS](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/ENHO_YECL_SALV_CNTR_EVENTS.txt)
 1. Enhance class [CL_SALV_GRID_ADAPTER](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/ENHO_YECL_SALV_GRID_ADAPTER.txt)
 
+(Because SAPlink doesn't currently support class enhancements, you have to enhance classes manually.)
+
 #### Source Code Plug-Ins
 1. Install enhancement for function group [SLVC_FULLSCREEN](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/ENHO_YENH_SLVC_FULLSCREEN.slnk) with SAPlink
 1. Install workaround for class [CL_SALV_FUNCTIONS](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/ENHO_YENH_CL_SALV_FUNCTIONS.slnk) with SAPlink
