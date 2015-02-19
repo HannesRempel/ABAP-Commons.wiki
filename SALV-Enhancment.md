@@ -1,12 +1,19 @@
 ### Description
-This project enhances the SALV classes with useful functions.
-Some features are:
-* Editable ALV Grid table
+There are three technologies to create an ALV Grid table:
+
+1. REUSE_ALV_GRID_DISPLAY: This function is obsolete and it is very complex to use.
+1. CL_GUI_ALV_TREE: This class up-to-date, but it is also very complex to use.
+1. CL_SALV_TABLE: This class is an adaptor for class CL_GUI_ALV_TREE. It is recommended to use this class, because it is the easiest way to use ALV Grid tables. The only disadvantage is the lack of possibility to create an editable ALV.
+
+This project enhances the SALV classes with useful functions to fill this gap:
+
+* Editable SALV table
 * New events GRID_CREATED, BEFORE_DATA_CHANGE, AFTER_DATA_CHANGE
+* Own functions in full screen mode
 * ...
 
 ### Examples
-#### Editable ALV
+#### Editability
 ```abap
 DATA gt_data TYPE STANDARD TABLE OF t005.
 DATA go_table TYPE REF TO cl_salv_table.
@@ -19,22 +26,63 @@ CALL METHOD cl_salv_table=>factory
     t_table      = gt_data.
 go_columns = go_table->get_columns( ).
 go_columns->set_optimize( ).
-go_columns->set_editable( ).  " this line makes the difference
+go_columns->set_editable( ). " no syntax error
 go_table->display( ).
 ```
 
 #### Events
 ```abap
+CLASS lcl_report DEFINITION FINAL.
+  PUBLIC SECTION.
+    CLASS-METHODS main.
+    CLASS-METHODS _on_after_data_change FOR EVENT after_data_change OF yif_salv_events_table IMPORTING i_changes.
+ENDCLASS.
+lcl_report=>main( ).
+CLASS lcl_report IMPLEMENTATION.
+  METHOD main.
+    DATA lt_data TYPE STANDARD TABLE OF t005.
+    DATA lo_table TYPE REF TO cl_salv_table.
+    DATA lo_columns TYPE REF TO cl_salv_columns_table.
+    DATA lo_events TYPE REF TO cl_salv_events_table.
+    DATA lo_change_settings TYPE REF TO ycl_salv_change_settings.
+    SELECT * FROM t005 INTO TABLE lt_data.
+    CALL METHOD cl_salv_table=>factory
+      IMPORTING
+        r_salv_table = lo_table
+      CHANGING
+        t_table      = lt_data.
+    lo_columns = lo_table->get_columns( ).
+    lo_columns->set_optimize( ).
+    lo_columns->set_editable( ).
+    lo_events = lo_table->get_event( ).
+    SET HANDLER _on_after_data_change FOR lo_events.
+    lo_change_settings = lo_table->get_change_settings( ).
+    lo_change_settings->register_edit_event_enter( ).
+    lo_table->display( ).
+  ENDMETHOD.
+  METHOD _on_after_data_change.
+    DATA lt_changes TYPE ybc_salv_t_change.
+    DATA ls_change TYPE REF TO ybc_salv_s_change.
+    DATA lv_old TYPE string.
+    DATA lv_new TYPE string.
+    lt_changes = i_changes->get_changes( ).
+    LOOP AT lt_changes REFERENCE INTO ls_change.
+      lv_old = ls_change->r_change->get_value_old( ).
+      lv_new = ls_change->r_change->get_value_new( ).
+      MESSAGE i001(00) WITH lv_old '->' lv_new space.
+    ENDLOOP.
+  ENDMETHOD.
+ENDCLASS.
 ```
 
-### Own functions
+### Functions
 ```abap
 DATA gt_data TYPE STANDARD TABLE OF t005.
 DATA go_table TYPE REF TO cl_salv_table.
 DATA go_columns TYPE REF TO cl_salv_columns_table.
 DATA go_functions TYPE REF TO cl_salv_functions_list.
 SELECT * FROM t005 INTO TABLE gt_data.
-CALL METHOD cl_salv_table=>factory2 " this line makes the difference
+CALL METHOD cl_salv_table=>factory2 " alternative full screen mode
   IMPORTING
     r_salv_table = go_table
   CHANGING
@@ -42,16 +90,19 @@ CALL METHOD cl_salv_table=>factory2 " this line makes the difference
 go_columns = go_table->get_columns( ).
 go_columns->set_optimize( ).
 go_functions = go_table->get_functions( ).
-go_functions->add_function(   " no exception
+go_functions->add_function( " no exception
     name     = 'Name'
     text     = 'Text'
     tooltip  = 'Tooltip'
     position = if_salv_c_function_position=>left_of_salv_functions
        ).
-go_functions->add_function2( icon_toggle_display_change ).  " simplified
+go_functions->add_function2( icon_toggle_display_change ). " simplified
 go_table->display( ).
 ```
 
 #### More
 * You can explorer the more complex example report [YBC_SALV_ENHANCEMENT_DEMO](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_DEMO.slnk).
 * You can copy report [YBC_SALV_ENHANCEMENT_TEMPLATE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_TEMPLATE.slnk) to create new reports.
+
+### Installation
+* See package [[YBC_GUI_SALV]]
