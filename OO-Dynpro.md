@@ -1,7 +1,7 @@
-### Description
+## Description
 This project provides an interface to support dynpros in ABAP Objects without the necessity to create a dynpro.
 
-### Example
+## Example
 ```abap
 DATA go_dynpro TYPE REF TO yif_oo_dynpro.
 DATA go_container TYPE REF TO cl_gui_container.
@@ -24,5 +24,5 @@ CALL METHOD cl_gui_cfw=>flush
 MESSAGE gv_text TYPE 'I'.
 ```
 
-### Installation
+## Installation
 * Install package [[YBC_GUI_DYNPRO]]
