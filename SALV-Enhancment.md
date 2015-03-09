@@ -7,12 +7,36 @@ There are three technologies to create an ALV Grid table:
 
 This project enhances the SALV classes with useful functions to fill this gap:
 
+* Own functions without the necessity to create a dynpro
 * Native support of editable SALV tables
 * New events GRID_CREATED, BEFORE_DATA_CHANGE, AFTER_DATA_CHANGE
-* Own functions without the necessity to create a dynpro
 * A lot of new useful methods
 
 ### Examples
+### Own functions
+```abap
+DATA gt_data TYPE STANDARD TABLE OF t005.
+DATA go_table TYPE REF TO cl_salv_table.
+DATA go_columns TYPE REF TO cl_salv_columns_table.
+DATA go_functions TYPE REF TO cl_salv_functions_list.
+SELECT * FROM t005 INTO TABLE gt_data.
+CALL METHOD cl_salv_table=>factory2 " alternative full screen mode
+  IMPORTING
+    r_salv_table = go_table
+  CHANGING
+    t_table      = gt_data.
+go_columns = go_table->get_columns( ).
+go_columns->set_optimize( ).
+go_functions = go_table->get_functions( ).
+go_functions->add_function( " no raise of exception CX_SALV_METHOD_NOT_SUPPORTED
+    name     = 'Name'
+    text     = 'Text'
+    tooltip  = 'Tooltip'
+    position = if_salv_c_function_position=>left_of_salv_functions
+       ).
+go_functions->add_function2( icon_toggle_display_change ). " simplified
+go_table->display( ).
+```
 #### Editability
 ```abap
 DATA gt_data TYPE STANDARD TABLE OF t005.
@@ -35,9 +59,9 @@ go_table->display( ).
 CLASS lcl_report DEFINITION FINAL.
   PUBLIC SECTION.
     CLASS-METHODS main.
+  PRIVATE SECTION.
     CLASS-METHODS _on_after_data_change FOR EVENT after_data_change OF yif_salv_events_table IMPORTING changes.
 ENDCLASS.
-lcl_report=>main( ).
 CLASS lcl_report IMPLEMENTATION.
   METHOD main.
     DATA lt_data TYPE STANDARD TABLE OF t005.
@@ -46,7 +70,7 @@ CLASS lcl_report IMPLEMENTATION.
     DATA lo_events TYPE REF TO cl_salv_events_table.
     DATA lo_change_settings TYPE REF TO ycl_salv_change_settings.
     SELECT * FROM t005 INTO TABLE lt_data.
-    CALL METHOD cl_salv_table=>factory
+    CALL METHOD cl_salv_table=>factory2
       IMPORTING
         r_salv_table = lo_table
       CHANGING
@@ -73,31 +97,6 @@ CLASS lcl_report IMPLEMENTATION.
     ENDLOOP.
   ENDMETHOD.
 ENDCLASS.
-```
-
-### Functions
-```abap
-DATA gt_data TYPE STANDARD TABLE OF t005.
-DATA go_table TYPE REF TO cl_salv_table.
-DATA go_columns TYPE REF TO cl_salv_columns_table.
-DATA go_functions TYPE REF TO cl_salv_functions_list.
-SELECT * FROM t005 INTO TABLE gt_data.
-CALL METHOD cl_salv_table=>factory2 " alternative full screen mode
-  IMPORTING
-    r_salv_table = go_table
-  CHANGING
-    t_table      = gt_data.
-go_columns = go_table->get_columns( ).
-go_columns->set_optimize( ).
-go_functions = go_table->get_functions( ).
-go_functions->add_function( " no exception
-    name     = 'Name'
-    text     = 'Text'
-    tooltip  = 'Tooltip'
-    position = if_salv_c_function_position=>left_of_salv_functions
-       ).
-go_functions->add_function2( icon_toggle_display_change ). " simplified
-go_table->display( ).
 ```
 
 #### More
