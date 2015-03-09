@@ -3,14 +3,14 @@ There are three technologies to create an ALV Grid table:
 
 1. REUSE_ALV_GRID_DISPLAY: This function is obsolete and it is very complex to use.
 1. CL_GUI_ALV_TREE: This class up-to-date, but it is also very complex to use.
-1. CL_SALV_TABLE: This class is an adaptor for class CL_GUI_ALV_TREE. It is recommended to use this class, because it is the easiest way to use ALV Grid tables. The only disadvantage is the lack of possibility to create an editable ALV.
+1. CL_SALV_TABLE: This class is an adaptor for class CL_GUI_ALV_TREE. It is recommended to use this class, because it is the easiest way to use ALV Grid tables. The biggest disadvantage is the lack of possibility to create an editable ALV. Another disadvantage is the necessity to create a dynpro for own functions.
 
 This project enhances the SALV classes with useful functions to fill this gap:
 
-* Editable SALV table
+* Native support of editable SALV tables
 * New events GRID_CREATED, BEFORE_DATA_CHANGE, AFTER_DATA_CHANGE
-* Own functions in full screen mode
-* ...
+* Own functions without the necessity to create a dynpro
+* A lot of new useful methods
 
 ### Examples
 #### Editability
@@ -35,7 +35,7 @@ go_table->display( ).
 CLASS lcl_report DEFINITION FINAL.
   PUBLIC SECTION.
     CLASS-METHODS main.
-    CLASS-METHODS _on_after_data_change FOR EVENT after_data_change OF yif_salv_events_table IMPORTING i_changes.
+    CLASS-METHODS _on_after_data_change FOR EVENT after_data_change OF yif_salv_events_table IMPORTING changes.
 ENDCLASS.
 lcl_report=>main( ).
 CLASS lcl_report IMPLEMENTATION.
@@ -65,7 +65,7 @@ CLASS lcl_report IMPLEMENTATION.
     DATA ls_change TYPE REF TO ybc_salv_s_change.
     DATA lv_old TYPE string.
     DATA lv_new TYPE string.
-    lt_changes = i_changes->get_changes( ).
+    lt_changes = changes->get_changes( ).
     LOOP AT lt_changes REFERENCE INTO ls_change.
       lv_old = ls_change->r_change->get_value_old( ).
       lv_new = ls_change->r_change->get_value_new( ).
@@ -105,4 +105,4 @@ go_table->display( ).
 * You can copy report [YBC_SALV_ENHANCEMENT_TEMPLATE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_TEMPLATE.slnk) to create new reports.
 
 ### Installation
-* See package [[YBC_GUI_SALV]]
+* Install package [[YBC_GUI_SALV]]
