@@ -1,4 +1,4 @@
-### Description
+## Description
 There are three technologies to create an ALV Grid table:
 
 1. REUSE_ALV_GRID_DISPLAY: This function is obsolete and it is very complex to use.
@@ -12,7 +12,7 @@ This project enhances the SALV classes with useful functions to fill this gap:
 * New events GRID_CREATED, BEFORE_DATA_CHANGE, AFTER_DATA_CHANGE
 * A lot of new useful methods
 
-### Examples
+## Examples
 ### Own functions
 ```abap
 DATA gt_data TYPE STANDARD TABLE OF t005.
@@ -37,7 +37,7 @@ go_functions->add_function( " no raise of exception CX_SALV_METHOD_NOT_SUPPORTED
 go_functions->add_function2( icon_toggle_display_change ). " simplified
 go_table->display( ).
 ```
-#### Editability
+### Editability
 ```abap
 DATA gt_data TYPE STANDARD TABLE OF t005.
 DATA go_table TYPE REF TO cl_salv_table.
@@ -54,7 +54,7 @@ go_columns->set_editable( ). " no syntax error
 go_table->display( ).
 ```
 
-#### Events
+### Events
 ```abap
 CLASS lcl_report DEFINITION FINAL.
   PUBLIC SECTION.
@@ -99,9 +99,9 @@ CLASS lcl_report IMPLEMENTATION.
 ENDCLASS.
 ```
 
-#### More
+### More
 * You can explorer the more complex example report [YBC_SALV_ENHANCEMENT_DEMO](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_DEMO.slnk).
 * You can copy report [YBC_SALV_ENHANCEMENT_TEMPLATE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_TEMPLATE.slnk) to create new reports.
 
-### Installation
+## Installation
 * Install package [[YBC_GUI_SALV]]
