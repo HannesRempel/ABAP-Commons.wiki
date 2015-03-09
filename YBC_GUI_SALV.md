@@ -11,8 +11,12 @@
 
 ### Installation
 #### Objects
-* Install [NUGG_YBC_GUI_SALV.nugg](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/NUGG_YBC_GUI_SALV.nugg) with SAPlink
-* Update Interface [YIF_SALV_EVENTS_TABLE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/INTF_YIF_SALV_EVENTS_TABLE.abap) (needed because of an error of SAPlink)
+* Install Nugget for package YBC_GUI_SALV with SAPlink
+* Activate class YCL_SALV_CHANGE
+* Activate structure YBC_SALV_S_CHANGE
+* Activate table type YBC_SALV_T_CHANGE
+* Activate all other objects
+* Update source code for interface [YIF_SALV_EVENTS_TABLE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/INTF_YIF_SALV_EVENTS_TABLE.abap) (needed because SAPlink doesn't support source code for interfaces)
 
 #### Class Enhancements
 1. Enhance class [CL_SALV_COLUMN](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/ENHO_YECL_SALV_COLUMN.txt)
@@ -30,8 +34,8 @@
 (Because SAPlink doesn't currently support class enhancements, you have to enhance classes manually.)
 
 #### Source Code Plug-Ins
-1. Install enhancement for function group [SLVC_FULLSCREEN](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/ENHO_YENH_SLVC_FULLSCREEN.slnk) with SAPlink
-1. Install workaround for class [CL_SALV_FUNCTIONS](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/ENHO_YENH_CL_SALV_FUNCTIONS.slnk) with SAPlink
+1. Install enhancement for function group SLVC_FULLSCREEN with SAPlink
+1. Install workaround for class CL_SALV_FUNCTIONS with SAPlink
 
 ### Switch Framework (optional)
 #### Switch
