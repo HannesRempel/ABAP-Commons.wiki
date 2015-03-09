@@ -100,8 +100,8 @@ ENDCLASS.
 ```
 
 ### More
-* You can explorer the more complex example report [YBC_SALV_ENHANCEMENT_DEMO](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_DEMO.slnk).
-* You can copy report [YBC_SALV_ENHANCEMENT_TEMPLATE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_TEMPLATE.slnk) to create new reports.
+* You can explorer the more complex example report YBC_SALV_ENHANCEMENT_DEMO.
+* You can copy report [YBC_SALV_ENHANCEMENT_TEMPLATE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_TEMPLATE.abap) to create new reports.
 
 ## Installation
 * Install package [[YBC_GUI_SALV]]
