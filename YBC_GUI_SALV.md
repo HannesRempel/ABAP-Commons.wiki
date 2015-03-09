@@ -4,7 +4,7 @@
 * Superpackage: YBC_GUI
 * Software component: Home
 
-### Dependencies
+### Prerequisites
 * Package [[YBC_GUI_DYNPRO]]
 * Notice of [SAP Note 695910 - Grid that can be edited and unreleased methods](http://service.sap.com/sap/support/notes/695910)
 * Experience (Errors during installation can break your system. Install this project only if you are an experienced developer!)
