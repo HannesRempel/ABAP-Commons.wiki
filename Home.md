@@ -1,6 +1,6 @@
 ## Projects
 * [[OO-Dynpro]]
-* [[SALV Enhancment]]
+* [[SALV Enhancement]]
 
 ## Packages
 * Structure package **YBC**
