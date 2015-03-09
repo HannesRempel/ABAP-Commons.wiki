@@ -4,7 +4,7 @@
 * Superpackage: YBC_ABAP
 * Software component: Home
 
-### Dependencies
+### Prerequisites
 * Package [[YBC_ABAP_CONSTANT]]
 
 ### Installation
