@@ -1,6 +1,6 @@
 * Projects
   * [[OO-Dynpro]]
-  * [[SALV Enhancment]]
+  * [[SALV Enhancement]]
 * Packages
   * [[YBC_ABAP_CONSTANT]]
   * [[YBC_ABAP_EXCEPTION]]
