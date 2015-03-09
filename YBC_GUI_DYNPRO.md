@@ -4,7 +4,7 @@
 * Superpackage: YBC_GUI
 * Software component: Home
 
-### Dependencies
+### Prerequisites
 * Package [[YBC_ABAP_EXCEPTION]]
 
 ### Installation
