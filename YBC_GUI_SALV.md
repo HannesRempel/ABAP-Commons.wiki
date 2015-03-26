@@ -10,6 +10,9 @@
 * Experience (Errors during installation can break your system. Install this project only if you are an experienced developer!)
 
 ## Installation
+### SAP notes
+* [1736924 - ALV-OM: Unstable refresh of data impossible](http://service.sap.com/sap/support/notes/1736924)
+
 ### Objects
 * Install Nugget for package YBC_GUI_SALV with SAPlink
 * Activate class YCL_SALV_CHANGE
