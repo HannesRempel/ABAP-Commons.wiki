@@ -6,6 +6,7 @@
 * Structure package **YBC**
   * Main package **YBC_ABAP**
     * Development package [[YBC_ABAP_CONSTANT]]
+    * Development package [[YBC_ABAP_ENCODING]]
     * Development package [[YBC_ABAP_EXCEPTION]]
     * Development package [[YBC_ABAP_LANGUAGE]]
     * Development package [[YBC_ABAP_RUNTIME]]
