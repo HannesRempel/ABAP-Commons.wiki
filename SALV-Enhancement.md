@@ -128,6 +128,7 @@ Change events are fired in following cases:
 * After pressing enter key (if method YCL_SALV_CHANGE_SETTINGS->CHECK_ON_ENTER has been called)
 * After every value change (if method YCL_SALV_CHANGE_SETTINGS->CHECK_ON_MODIFIED has been called)
 * After displaying the data table (F3, Shift+F3 and F12)
+* At any other time (call method method YCL_SALV_CHANGE_SETTINGS->CHECK_CHANGED_DATA)
 
 Please note: CL_SALV_LIST_ADAPTER doesn't fire change events.
 
