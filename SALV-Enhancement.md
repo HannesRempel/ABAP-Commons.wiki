@@ -3,17 +3,23 @@ There are three technologies to create an ALV Grid table:
 
 1. REUSE_ALV_GRID_DISPLAY: This function is obsolete and it is very complex to use.
 1. CL_GUI_ALV_TREE: This class up-to-date, but it is also very complex to use.
-1. CL_SALV_TABLE: This class is an adaptor for class CL_GUI_ALV_TREE. It is recommended to use this class, because it is the easiest way to use ALV Grid tables. The biggest disadvantage is the lack of possibility to create an editable ALV. Another disadvantage is the necessity to create a dynpro for own functions.
+1. CL_SALV_TABLE: This class is an adaptor for class CL_GUI_ALV_TREE. It is recommended to use this class, because it is the easiest way to use ALV Grid tables. The biggest disadvantage is the lack of possibility to create an editable ALV. Another disadvantage is the necessity to create a dynpro for user functions.
+
+Class CL_SALV_TABLE uses one of the three available adapter types:
+
+1. CL_SALV_LIST_ADAPTER: This class provides only a list and provides not all functions. This adapter is used automatically for background processes.
+1. CL_SALV_FULLSCREEN_ADAPTER: This is default adapter for most reports. It provides all functions, but it is not possible to add user functions.
+1. CL_SALV_GRID_ADAPTER: This adapter provides also all functions and furthermore it is possible to add user functions. The only disadvantage is the necessity to create a dynpro.
 
 This project enhances the SALV classes with useful functions to fill this gap:
 
-* Own functions without the necessity to create a dynpro
+* User functions without the necessity to create a dynpro
 * Native support of editable SALV tables
 * New events GRID_CREATED, BEFORE_DATA_CHANGE, AFTER_DATA_CHANGE
 * A lot of new useful methods
 
 ## Examples
-### Own functions
+### User functions
 ```abap
 DATA gt_data TYPE STANDARD TABLE OF t005.
 DATA go_table TYPE REF TO cl_salv_table.
@@ -81,7 +87,7 @@ CLASS lcl_report IMPLEMENTATION.
     lo_events = lo_table->get_event( ).
     SET HANDLER _on_after_data_change FOR lo_events.
     lo_change_settings = lo_table->get_change_settings( ).
-    lo_change_settings->register_edit_event_enter( ).
+    lo_change_settings->check_on_enter( ).
     lo_table->display( ).
   ENDMETHOD.
   METHOD _on_after_data_change.
@@ -100,8 +106,30 @@ ENDCLASS.
 ```
 
 ### More
-* You can explorer the more complex example report YBC_SALV_ENHANCEMENT_DEMO.
-* You can copy report [YBC_SALV_ENHANCEMENT_TEMPLATE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_TEMPLATE.abap) to create new reports.
+* Copy report [YBC_SALV_ENHANCEMENT_TEMPLATE](https://raw.githubusercontent.com/HannesRempel/ABAP-Commons/master/YBC_GUI_SALV/PROG_YBC_SALV_ENHANCEMENT_TEMPLATE.abap) to create new reports.
+* Explorer report YBC_SALV_ENHANCEMENT_DEMO to see a more complex example.
+
+## Using
+### User functions
+* Create SALV table with method CL_SALV_TABLE=>FACTORY2 (or CL_SALV_TABLE=>FACTORY with a container)
+* Add user function with method CL_SALV_FUNCTIONS->ADD_FUNCTION2 (or CL_SALV_FUNCTIONS->ADD_FUNCTION)
+
+### Editable table
+* Call method CL_SALV_COLUMNS->SET_EDITABLE (or CL_SALV_COLUMN->SET_EDITABLE)
+* Data table is updated as expected (also in case of F3, Shift+F3 and F12)
+
+### Change events
+Change events are fired in following cases:
+* Before following events:
+  * IF_SALV_EVENTS_ACTIONS_TABLE~DOUBLE_CLICK
+  * IF_SALV_EVENTS_ACTIONS_TABLE~LINK_CLICK
+  * IF_SALV_EVENTS_FUNCTIONS~BEFORE_SALV_FUNCTION
+  * IF_SALV_EVENTS_FUNCTIONS~ADDED_FUNCTION
+* After pressing enter key (if method YCL_SALV_CHANGE_SETTINGS->CHECK_ON_ENTER has been called)
+* After every value change (if method YCL_SALV_CHANGE_SETTINGS->CHECK_ON_MODIFIED has been called)
+* After displaying the data table (F3, Shift+F3 and F12)
+
+Please note: CL_SALV_LIST_ADAPTER doesn't fire change events.
 
 ## Installation
 * Install package [[YBC_GUI_SALV]]
